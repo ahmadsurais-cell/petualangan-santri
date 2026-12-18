@@ -1,0 +1,9 @@
+# kunci tanda tangan TIDAK PERNAH diunggah
+keys/
+*.p12
+*.jks
+*.keystore
+sandi.txt
+*.apk
+*.idsig
+out/

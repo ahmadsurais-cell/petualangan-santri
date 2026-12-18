@@ -1,0 +1,91 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "ruang": {
+      "$kode": {
+        ".read": "auth != null",
+        ".validate": "$kode.matches(/^[A-Z0-9]{4,8}$/)",
+        "pemain": {
+          "$uid": {
+            ".write": "auth != null && (auth.uid === $uid || (!newData.exists() && data.child('t').val() < now - 60000))",
+            ".validate": "newData.hasChildren(['n', 's', 'm', 'x', 'y', 'd', 't'])",
+            "n": {
+              ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 14"
+            },
+            "s": {
+              ".validate": "newData.isString() && newData.val().length <= 40"
+            },
+            "m": {
+              ".validate": "newData.isString() && newData.val().length <= 20"
+            },
+            "x": {
+              ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() < 200"
+            },
+            "y": {
+              ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() < 200"
+            },
+            "d": {
+              ".validate": "newData.val() === 'up' || newData.val() === 'down' || newData.val() === 'left' || newData.val() === 'right'"
+            },
+            "lv": {
+              ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 999"
+            },
+            "b": {
+              ".validate": "newData.isBoolean()"
+            },
+            "t": {
+              ".validate": "newData.val() === now"
+            },
+            "$lain": {
+              ".validate": false
+            }
+          }
+        },
+        "obrolan": {
+          "$id": {
+            ".write": "auth != null && ((!data.exists() && newData.child('u').val() === auth.uid) || (!newData.exists() && data.child('t').val() < now - 120000))",
+            ".validate": "newData.hasChildren(['u', 'n', 'm', 't'])",
+            "u": {
+              ".validate": "newData.isString()"
+            },
+            "n": {
+              ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 14"
+            },
+            "m": {
+              ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 120"
+            },
+            "t": {
+              ".validate": "newData.val() === now"
+            },
+            "$lain": {
+              ".validate": false
+            }
+          }
+        },
+        "bos": {
+          ".write": "auth != null",
+          ".validate": "newData.hasChildren(['gel', 'hp', 'max']) && newData.child('hp').val() <= newData.child('max').val() && ((!data.exists() && newData.child('gel').val() === 1 && newData.child('hp').val() === newData.child('max').val()) || (data.exists() && newData.child('gel').val() === data.child('gel').val() && newData.child('max').val() === data.child('max').val() && newData.child('hp').val() < data.child('hp').val() && newData.child('hp').val() >= data.child('hp').val() - 250 && (newData.child('hp').val() > 0 || newData.hasChildren(['kalah']))) || (data.exists() && newData.child('gel').val() === data.child('gel').val() + 1 && data.child('hp').val() <= 0 && data.child('kalah').val() < now - 20000 && newData.child('hp').val() === newData.child('max').val()))",
+          "gel": {
+            ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 100000"
+          },
+          "hp": {
+            ".validate": "newData.isNumber() && newData.val() >= 0"
+          },
+          "max": {
+            ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 1200"
+          },
+          "kalah": {
+            ".validate": "newData.val() === now"
+          },
+          "oleh": {
+            ".validate": "newData.isString() && newData.val().length <= 14"
+          },
+          "$lain": {
+            ".validate": false
+          }
+        }
+      }
+    }
+  }
+}
