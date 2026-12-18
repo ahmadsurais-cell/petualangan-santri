@@ -1,6 +1,11 @@
 package id.nurulhayah4.petualangansantri;
 
 import android.app.Activity;
+import android.content.Intent;
+import android.net.Uri;
+import android.webkit.JavascriptInterface;
+import android.widget.Toast;
+import java.io.OutputStream;
 import android.graphics.Color;
 import android.os.Bundle;
 import android.view.View;
@@ -14,6 +19,8 @@ import android.webkit.WebViewClient;
 
 public class MainActivity extends Activity {
     private WebView web;
+    private String isiBerkas;
+    private static final int SIMPAN = 77;
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
@@ -29,6 +36,17 @@ public class MainActivity extends Activity {
         s.setSupportZoom(false);
         web.setWebViewClient(new WebViewClient());
         web.setWebChromeClient(new WebChromeClient());
+        // unduh rekap Excel dari panel guru: pilih tempat simpan lewat jendela Android
+        web.addJavascriptInterface(new Object() {
+            @JavascriptInterface public void simpan(final String nama, final String isi) {
+                runOnUiThread(new Runnable() { @Override public void run() {
+                    isiBerkas = isi;
+                    Intent i = new Intent(Intent.ACTION_CREATE_DOCUMENT);
+                    i.addCategory(Intent.CATEGORY_OPENABLE); i.setType("text/csv"); i.putExtra(Intent.EXTRA_TITLE, nama);
+                    try { startActivityForResult(i, SIMPAN); } catch (Exception e) { Toast.makeText(MainActivity.this, "HP ini tidak bisa menyimpan berkas", Toast.LENGTH_LONG).show(); }
+                } });
+            }
+        }, "AndroidFile");
         setContentView(web, new ViewGroup.LayoutParams(-1, -1));
         layarPenuh();
         web.loadUrl("file:///android_asset/index.html");
@@ -42,6 +60,18 @@ public class MainActivity extends Activity {
     }
 
     @Override public void onWindowFocusChanged(boolean f) { super.onWindowFocusChanged(f); if (f) layarPenuh(); }
+
+    @Override protected void onActivityResult(int req, int res, Intent data) {
+        super.onActivityResult(req, res, data);
+        if (req != SIMPAN || isiBerkas == null) return;
+        String isi = isiBerkas; isiBerkas = null;
+        if (res != RESULT_OK || data == null || data.getData() == null) return;
+        try {
+            Uri u = data.getData(); OutputStream os = getContentResolver().openOutputStream(u);
+            os.write(new byte[] { (byte) 0xEF, (byte) 0xBB, (byte) 0xBF }); os.write(isi.getBytes("UTF-8")); os.close();
+            Toast.makeText(this, "Rekap tersimpan. Buka dengan Excel atau Google Sheets.", Toast.LENGTH_LONG).show();
+        } catch (Exception e) { Toast.makeText(this, "Gagal menyimpan berkas", Toast.LENGTH_LONG).show(); }
+    }
 
     @Override public void onBackPressed() {
         web.evaluateJavascript("window.__androidBack?window.__androidBack():'keluar'", new ValueCallback<String>() {

@@ -86,6 +86,136 @@
           }
         }
       }
+    },
+    "peran": {
+      "$uid": {
+        ".read": "auth != null && (auth.uid === $uid || root.child('peran').child(auth.uid).val() === 'mudir')"
+      }
+    },
+    "guru": {
+      ".read": "auth != null",
+      "$uid": {
+        ".write": "auth != null && auth.uid === $uid && (root.child('peran').child($uid).val() === 'guru' || root.child('peran').child($uid).val() === 'mudir')",
+        ".validate": "newData.hasChildren(['n'])",
+        "n": {
+          ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 40"
+        },
+        "mp": {
+          ".validate": "newData.isString() && newData.val().length >= 0 && newData.val().length <= 40"
+        },
+        "$lain": {
+          ".validate": false
+        }
+      }
+    },
+    "misi": {
+      ".read": "auth != null",
+      "$id": {
+        ".write": "auth != null && (root.child('peran').child(auth.uid).val() === 'mudir' || (root.child('peran').child(auth.uid).val() === 'guru' && (!data.exists() || data.child('oleh').val() === auth.uid) && (!newData.exists() || newData.child('oleh').val() === auth.uid)))",
+        ".validate": "newData.hasChildren(['j', 'oleh', 'og', 'jn', 'k', 'a', 't'])",
+        "j": {
+          ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 60"
+        },
+        "oleh": {
+          ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 128"
+        },
+        "og": {
+          ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 40"
+        },
+        "jn": {
+          ".validate": "newData.val() === 'soal' || newData.val() === 'bicara' || newData.val() === 'pergi'"
+        },
+        "k": {
+          ".validate": "newData.isString() && newData.val().matches(/^(semua|7|8|9|10|11|12)$/)"
+        },
+        "tk": {
+          ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 20"
+        },
+        "tp": {
+          ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 20"
+        },
+        "d": {
+          ".validate": "newData.isString() && newData.val().length >= 0 && newData.val().length <= 300"
+        },
+        "hp": {
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100"
+        },
+        "he": {
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 200"
+        },
+        "a": {
+          ".validate": "newData.isBoolean()"
+        },
+        "t": {
+          ".validate": "newData.isNumber()"
+        },
+        "soal": {
+          "$i": {
+            ".validate": "$i.matches(/^[0-9]$/) && newData.hasChildren(['q', 'o'])",
+            "q": {
+              ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 200"
+            },
+            "o": {
+              "$j": {
+                ".validate": "$j.matches(/^[0-3]$/) && newData.isString() && newData.val().length <= 80"
+              }
+            },
+            "$lain": {
+              ".validate": false
+            }
+          }
+        },
+        "$lain": {
+          ".validate": false
+        }
+      }
+    },
+    "murid": {
+      ".read": "auth != null && (root.child('peran').child(auth.uid).val() === 'guru' || root.child('peran').child(auth.uid).val() === 'mudir')",
+      "$k": {
+        ".write": "auth != null && $k.beginsWith(auth.uid + '_')",
+        ".validate": "newData.hasChildren(['n', 'k', 't']) && $k.length <= 64",
+        "n": {
+          ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 14"
+        },
+        "k": {
+          ".validate": "newData.isString() && newData.val().matches(/^(7|8|9|10|11|12)$/)"
+        },
+        "t": {
+          ".validate": "newData.val() === now"
+        },
+        "$lain": {
+          ".validate": false
+        }
+      }
+    },
+    "selesai": {
+      ".read": "auth != null && (root.child('peran').child(auth.uid).val() === 'guru' || root.child('peran').child(auth.uid).val() === 'mudir')",
+      "$m": {
+        ".write": "auth != null && !newData.exists() && (root.child('peran').child(auth.uid).val() === 'mudir' || root.child('misi').child($m).child('oleh').val() === auth.uid)",
+        "$k": {
+          ".write": "auth != null && $k.beginsWith(auth.uid + '_') && !data.exists() && root.child('misi').child($m).child('a').val() === true",
+          ".validate": "newData.hasChildren(['n', 'k', 'b', 's', 't'])",
+          "n": {
+            ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 14"
+          },
+          "k": {
+            ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 6"
+          },
+          "b": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= newData.parent().child('s').val()"
+          },
+          "s": {
+            ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 10"
+          },
+          "t": {
+            ".validate": "newData.val() === now"
+          },
+          "$lain": {
+            ".validate": false
+          }
+        }
+      }
     }
   }
 }
