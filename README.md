@@ -9,7 +9,9 @@ Game petualangan RPG santri di Pondok Pesantren dan SMP-SMA NURUL HAYAH 4, Jl. P
 
 ## Unduh
 
-Ambil berkas APK terbaru di halaman **[Releases](../../releases/latest)**, lalu buka di HP Android (5.0 ke atas). Izinkan "Instal aplikasi tidak dikenal" bila diminta.
+**[⬇ Unduh Petualangan_Santri_v4.2.apk](https://github.com/ahmadsurais-cell/petualangan-santri/raw/main/unduh/Petualangan_Santri_v4.2.apk)**
+
+Buka berkasnya di HP Android (5.0 ke atas). Izinkan "Instal aplikasi tidak dikenal" bila diminta.
 
 Versi baru bisa dipasang langsung di atas versi lama tanpa uninstall, dan progres tetap tersimpan.
 
@@ -26,6 +28,7 @@ Untuk laptop, buka `index.html` di Chrome.
 |---|---|
 | `index.html` | Game lengkap dalam satu berkas |
 | `database.rules.json` | Aturan keamanan Firebase Realtime Database |
+| `unduh/` | APK siap pasang |
 | `android/` | Pembungkus APK (WebView) dan skrip `build.sh` |
 
 Kunci tanda tangan APK sengaja tidak disimpan di sini.

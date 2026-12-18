@@ -7,3 +7,5 @@ sandi.txt
 *.apk
 *.idsig
 out/
+
+!unduh/*.apk
