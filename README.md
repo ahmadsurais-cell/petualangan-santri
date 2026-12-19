@@ -22,7 +22,7 @@ Game petualangan RPG santri di Pondok Pesantren dan SMP-SMA NURUL HAYAH 4, Jl. P
 
 ## Unduh
 
-**[⬇ Unduh SantriQuest_v8.0.apk](https://github.com/ahmadsurais-cell/petualangan-santri/raw/main/unduh/SantriQuest_v8.0.apk)**
+**[⬇ Unduh SantriQuest_v8.0.apk](https://github.com/ahmadsurais-cell/santriquest/raw/main/unduh/SantriQuest_v8.0.apk)**
 
 Buka berkasnya di HP Android (5.0 ke atas). Izinkan "Instal aplikasi tidak dikenal" bila diminta.
 
@@ -41,7 +41,7 @@ Untuk laptop, buka `index.html` di Chrome.
 2. **🎮 Masuk ke SantriQuest:** pilih Ustadz/Ustadzah dan kode ruang (bawaan NUHA4). Tombol 🎓 di layar membuka Panel Guru: pengumuman, panggil santri, kuis kilat (+10 poin), beri poin, dan keluarkan pemain.
 3. **🛡 Panel Admin** (peran `admin` atau `mudir`): setujui guru yang mendaftar, ubah peran, pantau dan bersihkan ruang online, tulis pengumuman layar judul, lihat statistik.
 
-**Wajib sekali saja:** salin isi `database.rules.json` ke Firebase Console > Realtime Database > Rules > Publish. Tanpa aturan v8, game tetap jalan tetapi fitur guru (label, pengumuman, kuis, poin) dan Panel Admin ditolak server.
+**Aturan server v8 sudah terpasang** di Firebase (19 Des 2026). Bila `database.rules.json` berubah, salin isinya ke Firebase Console > Realtime Database > Rules > Publish.
 
 Batas paket Spark: 100 sambungan serentak.
 
