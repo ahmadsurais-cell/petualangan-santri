@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="app_name">Petualangan Santri</string>
+  <string name="app_name">SantriQuest</string>
   <color name="latar">#0d1b12</color>
   <color name="ikon">#1d5a37</color>
   <style name="AppTheme" parent="@android:style/Theme.Material.NoActionBar.Fullscreen">

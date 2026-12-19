@@ -1,8 +1,9 @@
-# Petualangan Santri
+# SantriQuest (Petualangan Santri)
 
 Game petualangan RPG santri di Pondok Pesantren dan SMP-SMA NURUL HAYAH 4, Jl. Prabu Siliwangi No. 07, Cigedang, Luragung, Kuningan, Jawa Barat.
 
 - **40 bab cerita (v7.0)**, termasuk event Rajab, Isra Mi'raj, Nisfu Sya'ban, Ramadhan, Lailatul Qadar, Zakat Fitrah, Idul Fitri, dan Idul Adha. Bonus 100 poin bila bab event ditamatkan di bulan Hijriah aslinya
+- **v7.3:** nama game menjadi SantriQuest (di HP dan layar judul); simpanan lama tetap aman
 - **v7.2:** logo baru SantriQuest untuk ikon aplikasi dan ikon tab browser
 - **v7.1:** Ustadzah Anita di Koperasi, Nada di Gedung Kelas Diniyah, dan pilihan cadar untuk santriwati (pembuat karakter dan Menu > Karakter)
 - **Kebun dan kolam (v7.0):** menanam sayur dan pohon (harus disiram), memancing ikan
@@ -16,7 +17,7 @@ Game petualangan RPG santri di Pondok Pesantren dan SMP-SMA NURUL HAYAH 4, Jl. P
 
 ## Unduh
 
-**[⬇ Unduh Petualangan_Santri_v7.2.apk](https://github.com/ahmadsurais-cell/petualangan-santri/raw/main/unduh/Petualangan_Santri_v7.2.apk)**
+**[⬇ Unduh SantriQuest_v7.3.apk](https://github.com/ahmadsurais-cell/petualangan-santri/raw/main/unduh/SantriQuest_v7.3.apk)**
 
 Buka berkasnya di HP Android (5.0 ke atas). Izinkan "Instal aplikasi tidak dikenal" bila diminta.
 
