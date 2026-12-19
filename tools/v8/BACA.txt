@@ -1,0 +1,13 @@
+Patch SantriQuest v8.0 (dari HTML v7.3)
+
+1. Peta ubin dari tata letak 3D:
+   python3 gen_map.py layout_NURUL_HAYAH_4.json map8.js
+2. HTML v8.0:
+   python3 patch80.py <index.html v7.3> map8.js ../../assets/index.html
+   (memakai v8_map.js, v8_move.js, v8_stick.js, v8_init.js, v8_staff.js di folder ini)
+3. Aturan server v8:
+   python3 rules80.py <database.rules.json v7> ../../database.rules.json
+4. Prototipe 3D:
+   python3 build3d.py <Peta_3D_NURUL_HAYAH_4.html> net3d.js ../../santriquest-3d/index.html
+
+Rumus koordinat 2D <-> 3D: X = (x + 0.5) * 2 - 96, Z = (y + 0.75) * 2 - 86.

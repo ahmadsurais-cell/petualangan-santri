@@ -8,7 +8,7 @@
         ".validate": "$kode.matches(/^[A-Z0-9]{4,8}$/)",
         "pemain": {
           "$uid": {
-            ".write": "auth != null && (auth.uid === $uid || (!newData.exists() && data.child('t').val() < now - 60000))",
+            ".write": "auth != null && ((auth.uid === $uid && !root.child('ruang').child($kode).child('blok').child(auth.uid).exists()) || (!newData.exists() && (data.child('t').val() < now - 60000 || (root.child('peran').child(auth.uid).val() === 'guru' || root.child('peran').child(auth.uid).val() === 'mudir' || root.child('peran').child(auth.uid).val() === 'admin'))))",
             ".validate": "newData.hasChildren(['n', 's', 'm', 'x', 'y', 'd', 't'])",
             "n": {
               ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 14"
@@ -39,12 +39,15 @@
             },
             "$lain": {
               ".validate": false
+            },
+            "r": {
+              ".validate": "newData.isString() && newData.val() === root.child('peran').child(auth.uid).val()"
             }
           }
         },
         "obrolan": {
           "$id": {
-            ".write": "auth != null && ((!data.exists() && newData.child('u').val() === auth.uid) || (!newData.exists() && data.child('t').val() < now - 120000))",
+            ".write": "auth != null && ((!data.exists() && newData.child('u').val() === auth.uid && !root.child('ruang').child($kode).child('blok').child(auth.uid).exists()) || (!newData.exists() && (data.child('t').val() < now - 120000 || (root.child('peran').child(auth.uid).val() === 'guru' || root.child('peran').child(auth.uid).val() === 'mudir' || root.child('peran').child(auth.uid).val() === 'admin'))))",
             ".validate": "newData.hasChildren(['u', 'n', 'm', 't'])",
             "u": {
               ".validate": "newData.isString()"
@@ -84,18 +87,131 @@
           "$lain": {
             ".validate": false
           }
+        },
+        ".write": "auth != null && !newData.exists() && (root.child('peran').child(auth.uid).val() === 'mudir' || root.child('peran').child(auth.uid).val() === 'admin')",
+        "blok": {
+          "$uid": {
+            ".write": "auth != null && (root.child('peran').child(auth.uid).val() === 'guru' || root.child('peran').child(auth.uid).val() === 'mudir' || root.child('peran').child(auth.uid).val() === 'admin')",
+            ".validate": "newData.isBoolean()"
+          }
+        },
+        "umum": {
+          "$id": {
+            ".write": "auth != null && ((!data.exists() && (root.child('peran').child(auth.uid).val() === 'guru' || root.child('peran').child(auth.uid).val() === 'mudir' || root.child('peran').child(auth.uid).val() === 'admin') && newData.child('u').val() === auth.uid) || (!newData.exists() && ((root.child('peran').child(auth.uid).val() === 'guru' || root.child('peran').child(auth.uid).val() === 'mudir' || root.child('peran').child(auth.uid).val() === 'admin') || data.child('t').val() < now - 600000)))",
+            ".validate": "newData.hasChildren(['u', 'n', 'm', 't'])",
+            "u": {
+              ".validate": "newData.isString()"
+            },
+            "n": {
+              ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 30"
+            },
+            "m": {
+              ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 140"
+            },
+            "t": {
+              ".validate": "newData.val() === now"
+            },
+            "mp": {
+              ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 20"
+            },
+            "x": {
+              ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() < 200"
+            },
+            "y": {
+              ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() < 200"
+            },
+            "$lain": {
+              ".validate": false
+            }
+          }
+        },
+        "hadiah": {
+          "$ke": {
+            "$id": {
+              ".write": "auth != null && ((!data.exists() && (root.child('peran').child(auth.uid).val() === 'guru' || root.child('peran').child(auth.uid).val() === 'mudir' || root.child('peran').child(auth.uid).val() === 'admin')) || (!newData.exists() && (auth.uid === $ke || (root.child('peran').child(auth.uid).val() === 'guru' || root.child('peran').child(auth.uid).val() === 'mudir' || root.child('peran').child(auth.uid).val() === 'admin'))))",
+              ".validate": "newData.hasChildren(['p', 'n', 't'])",
+              "p": {
+                ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 100"
+              },
+              "n": {
+                ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 24"
+              },
+              "m": {
+                ".validate": "newData.isString() && newData.val().length >= 0 && newData.val().length <= 80"
+              },
+              "t": {
+                ".validate": "newData.val() === now"
+              },
+              "$lain": {
+                ".validate": false
+              }
+            }
+          }
+        },
+        "kuis": {
+          ".write": "auth != null && (root.child('peran').child(auth.uid).val() === 'guru' || root.child('peran').child(auth.uid).val() === 'mudir' || root.child('peran').child(auth.uid).val() === 'admin')",
+          ".validate": "newData.hasChildren(['id', 'q', 'o', 'a', 'n', 't'])",
+          "id": {
+            ".validate": "newData.isString() && newData.val().length >= 4 && newData.val().length <= 24"
+          },
+          "q": {
+            ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 160"
+          },
+          "n": {
+            ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 24"
+          },
+          "t": {
+            ".validate": "newData.val() === now"
+          },
+          "a": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 3"
+          },
+          "o": {
+            "$j": {
+              ".validate": "$j.matches(/^[0-3]$/) && newData.isString() && newData.val().length >= 1 && newData.val().length <= 60"
+            }
+          },
+          "$lain": {
+            ".validate": false
+          }
+        },
+        "jawab": {
+          ".write": "auth != null && !newData.exists() && (root.child('peran').child(auth.uid).val() === 'guru' || root.child('peran').child(auth.uid).val() === 'mudir' || root.child('peran').child(auth.uid).val() === 'admin')",
+          "$k": {
+            ".write": "auth != null && !newData.exists() && (root.child('peran').child(auth.uid).val() === 'guru' || root.child('peran').child(auth.uid).val() === 'mudir' || root.child('peran').child(auth.uid).val() === 'admin')",
+            "$uid": {
+              ".write": "auth != null && auth.uid === $uid && !data.exists() && root.child('ruang').child($kode).child('kuis').child('id').val() === $k",
+              ".validate": "newData.hasChildren(['n', 'b', 't'])",
+              "n": {
+                ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 14"
+              },
+              "b": {
+                ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 3"
+              },
+              "t": {
+                ".validate": "newData.val() === now"
+              },
+              "$lain": {
+                ".validate": false
+              }
+            }
+          }
         }
-      }
+      },
+      ".read": "auth != null && (root.child('peran').child(auth.uid).val() === 'mudir' || root.child('peran').child(auth.uid).val() === 'admin')"
     },
     "peran": {
+      ".read": "auth != null && (root.child('peran').child(auth.uid).val() === 'mudir' || root.child('peran').child(auth.uid).val() === 'admin')",
       "$uid": {
-        ".read": "auth != null && (auth.uid === $uid || root.child('peran').child(auth.uid).val() === 'mudir')"
+        ".read": "auth != null && (auth.uid === $uid || (root.child('peran').child(auth.uid).val() === 'mudir' || root.child('peran').child(auth.uid).val() === 'admin'))",
+        ".write": "auth != null && auth.uid !== $uid && (root.child('peran').child(auth.uid).val() === 'mudir' || root.child('peran').child(auth.uid).val() === 'admin')",
+        ".validate": "newData.val() === 'guru' || newData.val() === 'mudir' || newData.val() === 'admin'"
       }
     },
     "guru": {
       ".read": "auth != null",
       "$uid": {
-        ".write": "auth != null && auth.uid === $uid && (root.child('peran').child($uid).val() === 'guru' || root.child('peran').child($uid).val() === 'mudir')",
+        ".write": "auth != null && auth.uid === $uid && (root.child('peran').child(auth.uid).val() === 'guru' || root.child('peran').child(auth.uid).val() === 'mudir' || root.child('peran').child(auth.uid).val() === 'admin')",
         ".validate": "newData.hasChildren(['n'])",
         "n": {
           ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 40"
@@ -111,7 +227,7 @@
     "misi": {
       ".read": "auth != null",
       "$id": {
-        ".write": "auth != null && (root.child('peran').child(auth.uid).val() === 'mudir' || (root.child('peran').child(auth.uid).val() === 'guru' && (!data.exists() || data.child('oleh').val() === auth.uid) && (!newData.exists() || newData.child('oleh').val() === auth.uid)))",
+        ".write": "auth != null && ((root.child('peran').child(auth.uid).val() === 'mudir' || root.child('peran').child(auth.uid).val() === 'admin') || (root.child('peran').child(auth.uid).val() === 'guru' && (!data.exists() || data.child('oleh').val() === auth.uid) && (!newData.exists() || newData.child('oleh').val() === auth.uid)))",
         ".validate": "newData.hasChildren(['j', 'oleh', 'og', 'jn', 'k', 'a', 't'])",
         "j": {
           ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 60"
@@ -171,7 +287,7 @@
       }
     },
     "murid": {
-      ".read": "auth != null && (root.child('peran').child(auth.uid).val() === 'guru' || root.child('peran').child(auth.uid).val() === 'mudir')",
+      ".read": "auth != null && (root.child('peran').child(auth.uid).val() === 'guru' || root.child('peran').child(auth.uid).val() === 'mudir' || root.child('peran').child(auth.uid).val() === 'admin')",
       "$k": {
         ".write": "auth != null && $k.beginsWith(auth.uid + '_')",
         ".validate": "newData.hasChildren(['n', 'k', 't']) && $k.length <= 64",
@@ -190,9 +306,9 @@
       }
     },
     "selesai": {
-      ".read": "auth != null && (root.child('peran').child(auth.uid).val() === 'guru' || root.child('peran').child(auth.uid).val() === 'mudir')",
+      ".read": "auth != null && (root.child('peran').child(auth.uid).val() === 'guru' || root.child('peran').child(auth.uid).val() === 'mudir' || root.child('peran').child(auth.uid).val() === 'admin')",
       "$m": {
-        ".write": "auth != null && !newData.exists() && (root.child('peran').child(auth.uid).val() === 'mudir' || root.child('misi').child($m).child('oleh').val() === auth.uid)",
+        ".write": "auth != null && !newData.exists() && ((root.child('peran').child(auth.uid).val() === 'mudir' || root.child('peran').child(auth.uid).val() === 'admin') || root.child('misi').child($m).child('oleh').val() === auth.uid)",
         "$k": {
           ".write": "auth != null && $k.beginsWith(auth.uid + '_') && !data.exists() && root.child('misi').child($m).child('a').val() === true",
           ".validate": "newData.hasChildren(['n', 'k', 'b', 's', 't'])",
@@ -215,6 +331,55 @@
             ".validate": false
           }
         }
+      }
+    },
+    "daftar": {
+      ".read": "auth != null && (root.child('peran').child(auth.uid).val() === 'mudir' || root.child('peran').child(auth.uid).val() === 'admin')",
+      "$uid": {
+        ".write": "auth != null && ((auth.uid === $uid && auth.token.firebase.sign_in_provider === 'password') || (!newData.exists() && (root.child('peran').child(auth.uid).val() === 'mudir' || root.child('peran').child(auth.uid).val() === 'admin')))",
+        ".validate": "newData.hasChildren(['e', 't'])",
+        "e": {
+          ".validate": "newData.isString() && newData.val().length >= 0 && newData.val().length <= 80"
+        },
+        "t": {
+          ".validate": "newData.val() === now"
+        },
+        "$lain": {
+          ".validate": false
+        }
+      }
+    },
+    "info": {
+      ".read": "auth != null",
+      ".write": "auth != null && (root.child('peran').child(auth.uid).val() === 'mudir' || root.child('peran').child(auth.uid).val() === 'admin')",
+      ".validate": "newData.hasChildren(['m', 'a', 't'])",
+      "m": {
+        ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 200"
+      },
+      "oleh": {
+        ".validate": "newData.isString() && newData.val().length >= 0 && newData.val().length <= 40"
+      },
+      "a": {
+        ".validate": "newData.isBoolean()"
+      },
+      "t": {
+        ".validate": "newData.isNumber()"
+      },
+      "$lain": {
+        ".validate": false
+      }
+    },
+    "setelan": {
+      ".read": "auth != null",
+      ".write": "auth != null && (root.child('peran').child(auth.uid).val() === 'mudir' || root.child('peran').child(auth.uid).val() === 'admin')",
+      "lobi": {
+        ".validate": "newData.isString() && newData.val().matches(/^[A-Z0-9]{4,8}$/)"
+      },
+      "bareng": {
+        ".validate": "newData.isBoolean()"
+      },
+      "$lain": {
+        ".validate": false
       }
     }
   }
