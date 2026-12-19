@@ -3,6 +3,7 @@
 Game petualangan RPG santri di Pondok Pesantren dan SMP-SMA NURUL HAYAH 4, Jl. Prabu Siliwangi No. 07, Cigedang, Luragung, Kuningan, Jawa Barat.
 
 - **40 bab cerita (v7.0)**, termasuk event Rajab, Isra Mi'raj, Nisfu Sya'ban, Ramadhan, Lailatul Qadar, Zakat Fitrah, Idul Fitri, dan Idul Adha. Bonus 100 poin bila bab event ditamatkan di bulan Hijriah aslinya
+- **v7.1:** Ustadzah Anita di Koperasi, Nada di Gedung Kelas Diniyah, dan pilihan cadar untuk santriwati (pembuat karakter dan Menu > Karakter)
 - **Kebun dan kolam (v7.0):** menanam sayur dan pohon (harus disiram), memancing ikan
 - **413 soal** dalam 3 tingkat (Mudah, Sedang, Menantang), Soal Tantangan EXP ×2 mulai Bab 11, waktu jawab bos bisa diatur (bawaan 45 detik)
 - **Misi Guru (v6.0):** guru membuat misi dan soal untuk kelas tertentu, siswa mengerjakannya di dalam game, hasilnya bisa diunduh ke Excel
@@ -14,7 +15,7 @@ Game petualangan RPG santri di Pondok Pesantren dan SMP-SMA NURUL HAYAH 4, Jl. P
 
 ## Unduh
 
-**[⬇ Unduh Petualangan_Santri_v7.0.apk](https://github.com/ahmadsurais-cell/petualangan-santri/raw/main/unduh/Petualangan_Santri_v7.0.apk)**
+**[⬇ Unduh Petualangan_Santri_v7.1.apk](https://github.com/ahmadsurais-cell/petualangan-santri/raw/main/unduh/Petualangan_Santri_v7.1.apk)**
 
 Buka berkasnya di HP Android (5.0 ke atas). Izinkan "Instal aplikasi tidak dikenal" bila diminta.
 
@@ -37,6 +38,8 @@ Untuk laptop, buka `index.html` di Chrome.
 
 ![Kebun Pondok](docs/Pratinjau_Kebun_v7.png)
 
+![Pilihan cadar, Ustadzah Anita, dan Nada](docs/Pratinjau_Cadar_Anita_Nada_v71.png)
+
 ## Isi repositori
 
 | Berkas | Isi |
@@ -46,7 +49,7 @@ Untuk laptop, buka `index.html` di Chrome.
 | `unduh/` | APK siap pasang |
 | `android/` | Pembungkus APK (WebView) dan skrip `build.sh` |
 | `tools/v6/` | Kode tambahan v6.0 (Misi Guru, tampilan kartun) |
-| `tools/v7/` | Kode tambahan v7.0 (Bab 16–40, kebun, kolam, bank soal, slot) |
+| `tools/v7/` | Kode tambahan v7.0 dan v7.1 (Bab 16–40, kebun, kolam, bank soal, slot, cadar, tokoh baru) |
 | `docs/` | Panduan guru dan pratinjau |
 
 Kunci tanda tangan APK sengaja tidak disimpan di sini.
